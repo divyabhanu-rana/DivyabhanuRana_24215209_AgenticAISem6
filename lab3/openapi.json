@@ -1,0 +1,510 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ArchivePulse | Museum Archive Sensor Analysis",
+    "description": "Descriptive statistics, IQR outlier detection and user-defined range checks. No API key required. Synthetic teaching data; not conservation guidance.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Service"
+        ],
+        "summary": "Home",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dataset": {
+      "get": {
+        "tags": [
+          "Service"
+        ],
+        "summary": "Sample Dataset",
+        "description": "Return the included fictional sensor records; missing CSV values become JSON null.",
+        "operationId": "sample_dataset_dataset_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/summary": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Summary",
+        "description": "Compute mean, median, population standard deviation and range.",
+        "operationId": "summariseHumidity",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Readings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No valid readings"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/outliers": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Outliers",
+        "description": "Flag readings outside Q1 − 1.5×IQR and Q3 + 1.5×IQR (linear quartiles).",
+        "operationId": "detectHumidityOutliers",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Readings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutlierResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fewer than four valid readings"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/range-check": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Range Check",
+        "description": "Compare against caller-supplied inclusive bounds, not universal safety standards.",
+        "operationId": "checkHumidityRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RangeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No valid readings"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FlaggedReading": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "value"
+        ],
+        "title": "FlaggedReading"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "OutlierResult": {
+        "properties": {
+          "valid": {
+            "type": "integer",
+            "title": "Valid"
+          },
+          "missing": {
+            "type": "integer",
+            "title": "Missing"
+          },
+          "q1": {
+            "type": "number",
+            "title": "Q1"
+          },
+          "q3": {
+            "type": "number",
+            "title": "Q3"
+          },
+          "iqr": {
+            "type": "number",
+            "title": "Iqr"
+          },
+          "lower_fence": {
+            "type": "number",
+            "title": "Lower Fence"
+          },
+          "upper_fence": {
+            "type": "number",
+            "title": "Upper Fence"
+          },
+          "outliers": {
+            "items": {
+              "$ref": "#/components/schemas/FlaggedReading"
+            },
+            "type": "array",
+            "title": "Outliers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "valid",
+          "missing",
+          "q1",
+          "q3",
+          "iqr",
+          "lower_fence",
+          "upper_fence",
+          "outliers"
+        ],
+        "title": "OutlierResult"
+      },
+      "RangeRequest": {
+        "properties": {
+          "readings": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 100.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Readings",
+            "description": "Relative humidity percentages (0–100); null denotes a missing reading."
+          },
+          "lower": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Lower"
+          },
+          "upper": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Upper"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "readings",
+          "lower",
+          "upper"
+        ],
+        "title": "RangeRequest",
+        "examples": [
+          {
+            "lower": 45,
+            "readings": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              80,
+              null
+            ],
+            "upper": 55
+          }
+        ]
+      },
+      "RangeResult": {
+        "properties": {
+          "valid": {
+            "type": "integer",
+            "title": "Valid"
+          },
+          "missing": {
+            "type": "integer",
+            "title": "Missing"
+          },
+          "lower": {
+            "type": "number",
+            "title": "Lower"
+          },
+          "upper": {
+            "type": "number",
+            "title": "Upper"
+          },
+          "within_range": {
+            "type": "integer",
+            "title": "Within Range"
+          },
+          "outside_range": {
+            "items": {
+              "$ref": "#/components/schemas/FlaggedReading"
+            },
+            "type": "array",
+            "title": "Outside Range"
+          },
+          "outside_percent": {
+            "type": "number",
+            "title": "Outside Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "valid",
+          "missing",
+          "lower",
+          "upper",
+          "within_range",
+          "outside_range",
+          "outside_percent"
+        ],
+        "title": "RangeResult"
+      },
+      "Readings": {
+        "properties": {
+          "readings": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 100.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Readings",
+            "description": "Relative humidity percentages (0–100); null denotes a missing reading."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "readings"
+        ],
+        "title": "Readings",
+        "examples": [
+          {
+            "readings": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              80,
+              null
+            ]
+          }
+        ]
+      },
+      "SummaryResult": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "valid": {
+            "type": "integer",
+            "title": "Valid"
+          },
+          "missing": {
+            "type": "integer",
+            "title": "Missing"
+          },
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          },
+          "median": {
+            "type": "number",
+            "title": "Median"
+          },
+          "population_std": {
+            "type": "number",
+            "title": "Population Std"
+          },
+          "minimum": {
+            "type": "number",
+            "title": "Minimum"
+          },
+          "maximum": {
+            "type": "number",
+            "title": "Maximum"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "valid",
+          "missing",
+          "mean",
+          "median",
+          "population_std",
+          "minimum",
+          "maximum"
+        ],
+        "title": "SummaryResult"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
