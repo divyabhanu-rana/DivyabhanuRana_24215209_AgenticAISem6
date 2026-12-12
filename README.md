@@ -13,6 +13,7 @@
 | 01 | Custom AI Assistant with Persona and Instructions | KernelBack | [Lab 1](lab1/README.md) |
 | 02 | API Integration and Conversational Memory | KernelBack | [Lab 2](lab2/README.md) |
 | 03 | FastAPI Service with Custom Actions and OpenAPI Specification | ArchivePulse | [Lab 3](lab3/README.md) |
+| 04 | Semantic Kernel Service Wrapper with Function Chains | BellTrace | [Lab 4](lab4/README.md) |
 
 ## Repository Overview
 
@@ -32,6 +33,7 @@ Refer to the README file within each laboratory folder for installation instruct
 - Pandas
 - Pydantic
 - Swagger UI
+- Microsoft Semantic Kernel
 
 ## Credential Management
 
