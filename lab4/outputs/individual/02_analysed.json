@@ -1,0 +1,46 @@
+{
+  "total": 6,
+  "records": [
+    {
+      "bell_id": "B001",
+      "target_hz": 400.0,
+      "measured_hz": 404.0,
+      "deviation_pct": 1.0,
+      "flagged": false
+    },
+    {
+      "bell_id": "B002",
+      "target_hz": 500.0,
+      "measured_hz": 490.0,
+      "deviation_pct": -2.0,
+      "flagged": true
+    },
+    {
+      "bell_id": "B003",
+      "target_hz": 600.0,
+      "measured_hz": 600.0,
+      "deviation_pct": 0.0,
+      "flagged": false
+    },
+    {
+      "bell_id": "B005",
+      "target_hz": 700.0,
+      "measured_hz": 714.0,
+      "deviation_pct": 2.0,
+      "flagged": true
+    }
+  ],
+  "excluded": [
+    {
+      "record": 4,
+      "bell_id": "B004",
+      "reason": "missing value"
+    },
+    {
+      "record": 6,
+      "bell_id": "B006",
+      "reason": "frequency must be finite and positive"
+    }
+  ],
+  "threshold_pct": 1.5
+}

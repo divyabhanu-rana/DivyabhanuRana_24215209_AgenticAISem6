@@ -1,0 +1,39 @@
+{
+  "total": 5,
+  "records": [
+    {
+      "bell_id": "C001",
+      "target_hz": 200.0,
+      "measured_hz": 202.0,
+      "deviation_pct": 1.0,
+      "flagged": false
+    },
+    {
+      "bell_id": "C002",
+      "target_hz": 300.0,
+      "measured_hz": 300.0,
+      "deviation_pct": 0.0,
+      "flagged": false
+    },
+    {
+      "bell_id": "C003",
+      "target_hz": 400.0,
+      "measured_hz": 420.0,
+      "deviation_pct": 5.0,
+      "flagged": true
+    }
+  ],
+  "excluded": [
+    {
+      "record": 4,
+      "bell_id": "C003",
+      "reason": "duplicate bell ID"
+    },
+    {
+      "record": 5,
+      "bell_id": "C004",
+      "reason": "non-numeric frequency"
+    }
+  ],
+  "threshold_pct": 3.0
+}

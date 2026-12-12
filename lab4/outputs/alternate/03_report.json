@@ -1,0 +1,15 @@
+{
+  "total_records": 5,
+  "valid_records": 3,
+  "excluded_records": 2,
+  "threshold_pct": 3.0,
+  "flagged_count": 1,
+  "flagged_ids": [
+    "C003"
+  ],
+  "flagged_pct_of_valid": 33.3333,
+  "mean_signed_deviation_pct": 2.0,
+  "mean_absolute_deviation_pct": 2.0,
+  "max_absolute_deviation_pct": 5.0,
+  "note": "Synthetic teaching data; flags indicate review, not a restoration diagnosis."
+}

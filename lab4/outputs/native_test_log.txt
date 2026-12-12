@@ -1,0 +1,17 @@
+test_alternate (test_core.CoreTests.test_alternate) ... ok
+test_bad_intermediate_json (test_core.CoreTests.test_bad_intermediate_json) ... ok
+test_clean (test_core.CoreTests.test_clean) ... ok
+test_deviation (test_core.CoreTests.test_deviation) ... ok
+test_empty (test_core.CoreTests.test_empty) ... ok
+test_headers (test_core.CoreTests.test_headers) ... ok
+test_invalid_dataset (test_core.CoreTests.test_invalid_dataset) ... ok
+test_invalid_threshold (test_core.CoreTests.test_invalid_threshold) ... ok
+test_malformed_csv (test_core.CoreTests.test_malformed_csv) ... ok
+test_report (test_core.CoreTests.test_report) ... ok
+test_single_record (test_core.CoreTests.test_single_record) ... ok
+test_threshold_boundary (test_core.CoreTests.test_threshold_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.018s
+
+OK
