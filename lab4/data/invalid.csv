@@ -1,0 +1,4 @@
+bell_id,target_hz,measured_hz
+D001,0,400
+D002,500,
+D003,NaN,500
